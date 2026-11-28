@@ -34,6 +34,7 @@ endif()
 
 # Add source libraries and tests
 add_subdirectory(Structures)
+add_subdirectory(Harness)
 
 # Production Executable
 add_executable(LimitOrderBook main.cpp)
@@ -45,7 +46,10 @@ else()
 endif()
 
 
-target_link_libraries(LimitOrderBook PRIVATE Structures)
+target_link_libraries(LimitOrderBook PRIVATE 
+    Structures
+    Harness
+)
 
 # Add Test Suite
 add_subdirectory(tests)
