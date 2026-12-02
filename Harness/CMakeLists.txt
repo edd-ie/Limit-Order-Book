@@ -3,6 +3,7 @@ add_library(Harness STATIC)
 target_sources(Harness
     PRIVATE
         Replay.cpp
+        Flags.hpp
     PUBLIC
         FILE_SET HEADERS
         BASE_DIRS ${CMAKE_CURRENT_SOURCE_DIR}
@@ -20,10 +21,9 @@ endif()
 # Harnes Executable
 add_executable(HarnessRunner harness_main.cpp)
 
-target_link_libraries(HarnessRunner PRIVATE
-    Harness
-    Structures
-)
+
+target_link_libraries(HarnessRunner PRIVATE Harness)
+target_link_libraries(Harness PUBLIC Structures)
 
 if(MSVC)
     target_compile_options(HarnessRunner PRIVATE /W4 /WX)

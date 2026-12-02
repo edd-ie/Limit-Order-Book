@@ -16,6 +16,7 @@ target_sources(Structures
             Report.hpp
             Book.hpp
             Units.hpp
+            MonoCounter.hpp
 )
 
 # Apply warnings to the library
