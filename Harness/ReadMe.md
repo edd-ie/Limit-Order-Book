@@ -23,13 +23,14 @@ Cancel-heavy operation mix roughly (_weights tunable_):
 
 - 50% resting add
 - 20% crossing add
-- 30% cancel, .Cancel targets drawn from your own std::vector<OrderId> of live orders, with swap-and-pop on death. Do not pick targets by iterating id*map* — unordered_map iteration order isn't stable across runs or platforms, which destroys seed reproducibility.
+- 30% cancel,
 
-``
-T aren't picked
+Cancel targets drawn from your own `std::vector<OrderId> `of live orders, with swap-and-pop on death.
+
+- No iterating _id*map*_, unordered_map iteration order isn't stable across runs or platforms, which destroys seed reproducibility.
 
 - A small fraction of deliberately dead IDs to exercise the reject path.
-  Occasional oversized aggressive orders to force multi-level walks and side exhaustion.
+  ccasional oversized aggressive orders to force multi-level walks and side exhaustion.
   IDs from a monotonic counter.
 
 ## Verification, three layers

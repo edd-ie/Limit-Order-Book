@@ -2,13 +2,14 @@
 #include "MonoCounter.hpp"
 #include <cstdlib>
 
+#include <optional>
 #include <print>
 #include <vector>
 
 int main(int argc, char *argv[]) {
   const std::vector<std::string_view> args(argv + 1, argv + argc);
 
-  auto cfg = parse_args(args);
+  std::optional<Config> cfg = parse_args(args);
   if (!cfg) {
     return EXIT_FAILURE;
   }
